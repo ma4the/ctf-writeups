@@ -118,7 +118,7 @@ $$
 $$
 
 $$
-b \leftarrow \mathrm{rotl}_{12}(K_4 + \mathrm{rotl}_{16}(\mathrm{ctr})) 
+b \leftarrow \mathrm{rotl}_{12}(K_4 + \mathrm{rotl}_{16}(\mathrm{ctr}))
 $$
 
 초기 상태를 다시 더하는 마지막 단계에서도 `state[0]`의 초기값은 0이므로, 키스트림의 첫 워드는 다음과 같다.

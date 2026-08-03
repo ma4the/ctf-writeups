@@ -114,12 +114,12 @@ sock.send(bytes([k]), socket.MSG_OOB)
 
 복구 대상인 `k`번째 3비트 블록의 원래 값을 $w_k$, 블록의 시작 위치를 $B_k$, XOR되는 난수를 $\rho$라고 두자.
 
-$$  
-B_k=2^{3k}  
+$$
+B_k=2^{3k}
 $$
 
-$$  
-w_k=\left\lfloor\frac{d}{B_k}\right\rfloor\bmod 8  
+$$
+w_k=\left\lfloor\frac{d}{B_k}\right\rfloor\bmod 8
 $$
 
 ```math
@@ -130,14 +130,14 @@ $$
 
 XOR 이후 블록 값은 $w_k\oplus\rho$가 된다. 원래 값과의 차이를 $\Delta$라고 두면,
 
-$$  
-\Delta=(w_k\oplus\rho)-w_k  
+$$
+\Delta=(w_k\oplus\rho)-w_k
 $$
 
 변조된 개인 지수는 다음과 같이 표현할 수 있다.
 
-$$  
-d'=d+\Delta B_k  
+$$
+d'=d+\Delta B_k
 $$
 
 
@@ -149,11 +149,11 @@ PCAP에 기록된 과거 세션은 이미 종료되었으므로 fault oracle로 
 
 또한 서명 알고리즘으로 `rsa_pkcs1_sha256`을 선택하면 서버는 다음 handshake 값을 SHA-256으로 해시한 뒤 RSA PKCS#1 v1.5 형식으로 서명한다.
 
-$$  
-T=  
-ClientRandom\parallel  
-ServerRandom\parallel  
-ServerKeyExchange.params  
+$$
+T=
+ClientRandom\parallel
+ServerRandom\parallel
+ServerKeyExchange.params
 $$
 
 ```math
@@ -182,8 +182,8 @@ openssl s_client \
 
 RSA blinding이 없다면 서버가 반환하는 faulted signature는 다음과 같다.
 
-$$  
-s=m^{d'}\bmod N  
+$$
+s=m^{d'}\bmod N
 $$
 
 이 형태라면 후보 fault 크기 $\Delta$를 직접 대입해 검증할 수 있다. 그러나 OpenSSL은 RSA 개인키 연산에 blinding을 적용하므로, 실제 서명에는 알 수 없는 난수 항이 포함된다.
@@ -203,14 +203,14 @@ if (!rsa_blinding_invert(blinding, ret, unblind, ctx))
 
 Blinding 난수를 $a$라고 하자. OpenSSL은 입력에 곱할 값과 결과에서 제거할 값을 다음과 같이 생성한다.
 
-$$  
-A=a^e\bmod N,\qquad A_i=a^{-1}\bmod N  
+$$
+A=a^e\bmod N,\qquad A_i=a^{-1}\bmod N
 $$
 
 따라서 첫 번째 서명은 다음 형태가 된다.
 
-$$  
-s_1=\left(m_1a^e\right)^{d'}a^{-1}\bmod N  
+$$
+s_1=\left(m_1a^e\right)^{d'}a^{-1}\bmod N
 $$
 
 정상적인 개인 지수 $d$에서는 RSA 관계식에 의해 blinding 항이 상쇄된다. 그러나 변조된 개인 지수 $d'$에서는 이 관계가 성립하지 않으므로, 서명 결과에 $a$에 관한 항이 남는다.
@@ -232,18 +232,18 @@ if (!bn_mul_mont_fixed_top(b->Ai, b->Ai, b->Ai, b->m_ctx, ctx)
 
 따라서 같은 연결에서 TLS renegotiation을 수행해 얻은 두 번째 서명에는 $a^{2e}$와 $a^{-2}$가 사용된다.
 
-$$  
-s_2=\left(m_2a^{2e}\right)^{d'}a^{-2}\bmod N  
+$$
+s_2=\left(m_2a^{2e}\right)^{d'}a^{-2}\bmod N
 $$
 
 두 handshake는 같은 변조된 개인 지수 $d'$를 사용한다. 또한 첫 번째 서명을 제곱하면 blinding 항의 차수가 두 번째 서명과 맞아진다. 이를 이용해 두 서명을 다음과 같이 결합한다.
 
-$$  
-m=m_1^2m_2^{-1}\bmod N  
+$$
+m=m_1^2m_2^{-1}\bmod N
 $$
 
-$$  
-s=s_1^2s_2^{-1}\bmod N  
+$$
+s=s_1^2s_2^{-1}\bmod N
 $$
 
 실제로 대입하면 blinding 항이 모두 소거된다.
@@ -254,29 +254,29 @@ $$
 
 즉, 두 서명을 결합해 OpenSSL의 blinding을 제거하면 원래 필요했던 다음 형태를 얻을 수 있다. 
 
-$$  
-s=m^{d'}\bmod N  
+$$
+s=m^{d'}\bmod N
 $$
 
 변조된 개인 지수는
 
-$$  
-d'=d+\Delta B_k  
+$$
+d'=d+\Delta B_k
 $$
 
 였으므로, fault가 들어간 현재 서명은 다음과 같다.
 
-$$  
-s=m^{d+\Delta B_k}\bmod N  
+$$
+s=m^{d+\Delta B_k}\bmod N
 $$
 
 지수법칙에 따라 이는 다음처럼 나눌 수 있다.
 
-$$  
+$$
 s
 =
-m^d\cdot m^{\Delta B_k}  
-\bmod N  
+m^d\cdot m^{\Delta B_k}
+\bmod N
 $$
 
 즉 정상 서명 $m^d$에 fault 항 $m^{\Delta B_k}$가 곱해진 형태다.
@@ -285,8 +285,8 @@ $$
 
 한 번의 fault는 3비트 값만 바꾸므로 원래 값과 변조된 값의 차이 $\Delta$는 다음 범위에 있다.
 
-$$  
--7\le\Delta\le7  
+$$
+-7\le\Delta\le7
 $$
 
 따라서 가능한 fault 크기 후보는 15개뿐이다. 
@@ -398,10 +398,10 @@ $$
 
 즉, 개인 지수 $d$의 하위 768비트를 얻는다.
 
-$$  
-d_0  
-\equiv  
-d  
+$$
+d_0
+\equiv
+d
 \pmod{2^{768}}
 $$
 
@@ -494,8 +494,8 @@ $p$와 $q$는 홀수이므로 $p-1$과 $q-1$은 모두 짝수이며, 따라서 $
 
 또한 $0<d<\lambda(N)$이므로
 
-$$  
-1\le\kappa<e  
+$$
+1\le\kappa<e
 $$
 
 이며, 이 문제에서는 $e=65537$이므로 가능한 $\kappa$를 모두 열거할 수 있다.
@@ -503,31 +503,31 @@ $$
 
 앞의 합동식을 $S$에 대해 정리하면 다음과 같다.
 
-$$  
-\kappa S  
-\equiv  
-\kappa(N+1)-g(ed_0-1)  
-\pmod{2^{768}}  
+$$
+\kappa S
+\equiv
+\kappa(N+1)-g(ed_0-1)
+\pmod{2^{768}}
 $$
 
 다만 $\kappa$가 짝수이면 modulo $2^{768}$에서 역원을 가지지 않으므로, 단순히 양변에 $\kappa^{-1}$을 곱할 수 없다. 이를 일반적인 선형 합동식
 
-$$  
-ax  
-\equiv  
-b  
-\pmod M  
+$$
+ax
+\equiv
+b
+\pmod M
 $$
 
 으로 풀어야 한다.
 
 $h=\gcd(a,M)$라고 하면 $h\nmid b$인 경우에는 해가 없다. 반대로 $h\mid b$이면 식 전체를 $h$로 나누어 다음 합동식을 푼다.
 
-$$  
-\frac{a}{h}x  
-\equiv  
-\frac{b}{h}  
-\pmod{\frac{M}{h}}  
+$$
+\frac{a}{h}x
+\equiv
+\frac{b}{h}
+\pmod{\frac{M}{h}}
 $$
 
 이 합동식에서 얻은 해를 다시 modulo $M$으로 확장하면 가능한 $S$ 후보들을 얻을 수 있다. 잘못된 $(g,\kappa,S)$ 후보는 이 단계에서 해를 갖지 않거나, 이후의 modular root lifting과 Coppersmith 단계에서 실제 인수로 이어지지 않아 제거된다.
@@ -536,34 +536,34 @@ $$
 
 $N=pq$, $S=p+q$이므로 $p$와 $q$는 다음 다항식의 두 근이다.
 
-$$  
-f(X)=X^2-SX+N  
+$$
+f(X)=X^2-SX+N
 $$
 
 따라서 $p$의 하위 768비트 $p_0$는 다음 이차 합동식을 만족한다.
 
-$$  
-p_0^2-Sp_0+N  
-\equiv  
-0  
-\pmod{2^{768}}  
+$$
+p_0^2-Sp_0+N
+\equiv
+0
+\pmod{2^{768}}
 $$
 
 이 합동식은 해의 하위 비트를 한 비트씩 확장하면서 가능한 후보를 검사하는 방식으로 풀 수 있다.
 
 현재 modulo $2^i$에서의 해가 $a$라면, 같은 하위 $i$비트를 갖는 modulo $2^{i+1}$의 후보는 다음 두 개뿐이다.
 
-$$  
-a,\qquad a+2^i  
+$$
+a,\qquad a+2^i
 $$
 
 두 후보를 각각 대입해 다음 식을 만족하는 값만 남긴다.
 
-$$  
-f(c)  
-\equiv  
-0  
-\pmod{2^{i+1}}  
+$$
+f(c)
+\equiv
+0
+\pmod{2^{i+1}}
 $$
 
 이 과정을 768비트까지 반복하면 $p\bmod 2^{768}$의 후보를 얻을 수 있다.
@@ -589,30 +589,30 @@ for i in range(1, 768):
 
 2048비트 RSA에서 $p$는 약 1024비트다. 앞 단계에서 $p$의 하위 768비트 $p_0$를 복구했으므로, 남은 상위 부분은 약 256비트다. 따라서 $p$를 다음과 같이 나타낼 수 있다.
 
-$$  
-p=p_0+2^{768}x  
+$$
+p=p_0+2^{768}x
 $$
 
-$$  
-|x|<2^{256}  
+$$
+|x|<2^{256}
 $$
 
 다음 일차 다항식을 정의하자.
 
-$$  
-F(x)=p_0+2^{768}x  
+$$
+F(x)=p_0+2^{768}x
 $$
 
 실제 상위 비트에 해당하는 값을 $x_0$라고 하면,
 
-$$  
-F(x_0)=p  
+$$
+F(x_0)=p
 $$
 
 이고 $p$는 $N$의 약수이므로 다음이 성립한다.
 
-$$  
-F(x_0)\equiv0\pmod p  
+$$
+F(x_0)\equiv0\pmod p
 $$
 
 즉 $x_0$는 $N$의 약수 $p$에 대해 위 합동식을 만족하는 작은 값이며, Coppersmith의 small root 기법으로 복구할 수 있다. sage의 small_roots() 를 쓰면 된다. 
@@ -630,22 +630,22 @@ for root in f.small_roots(X=2^256, beta=0.5):
 
 `X=2^256`은 미지의 상위 부분 $x$에 대한 범위다.
 
-$$  
-|x|<2^{256}  
+$$
+|x|<2^{256}
 $$
 
 `beta=0.5`는 다항식의 근이 $N$ 전체가 아니라, 크기가 적어도 약 $N^{1/2}$인 약수 $p$에 대해 성립한다는 조건을 나타낸다.
 
 실제 근 $x_0$를 찾으면
 
-$$  
-p=p_0+2^{768}x_0  
+$$
+p=p_0+2^{768}x_0
 $$
 
 이므로, 이를 $N$과 `gcd`하여 실제 인수 $p$를 얻고
 
-$$  
-q=\frac{N}{p}  
+$$
+q=\frac{N}{p}
 $$
 
 로 나머지 인수도 복구할 수 있다.

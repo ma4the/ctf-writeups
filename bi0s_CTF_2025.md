@@ -1391,8 +1391,8 @@ nonce
 
 같은 개인키로 두 메시지에 서명하므로 두 nonce의 앞 16바이트는 항상 동일하다. 반면 뒤 16바이트는 두 메시지의 SHA-256 hash로부터 계산할 수 있다. 이 관계를 이용하면 nonce를 다음과 같이 표현할 수 있다.
 
-$$  
-k_i = X \cdot 2^{128} + m_i  
+$$
+k_i = X \cdot 2^{128} + m_i
 $$
 
 - $X$: `private_key[0:16]`을 정수로 해석한 값
@@ -1404,14 +1404,14 @@ $$
 
 ECDSA 서명 $(r_i,s_i)$은 다음 관계를 만족한다.
 
-$$  
-s_i \equiv k_i^{-1}(z_i+r_i d)\pmod n  
+$$
+s_i \equiv k_i^{-1}(z_i+r_i d)\pmod n
 $$
 
 양변에 $k_i$를 곱하면 다음과 같다.
 
-$$  
-s_i k_i \equiv z_i+r_i d\pmod n  
+$$
+s_i k_i \equiv z_i+r_i d\pmod n
 $$
 
 - $d$: ECDSA 개인키
@@ -1423,51 +1423,51 @@ $$
 
 nonce 식을 대입하면 다음과 같다.
 
-$$  
-s_i(X2^{128}+m_i)\equiv z_i+r_i d\pmod n  
+$$
+s_i(X2^{128}+m_i)\equiv z_i+r_i d\pmod n
 $$
 
 이를 개인키 $d$에 대해 정리한다.
 
-$$  
-d\equiv  
-r_i^{-1}  
-\left(  
-s_iX2^{128}+s_im_i-z_i  
-\right)  
-\pmod n  
+$$
+d\equiv
+r_i^{-1}
+\left(
+s_iX2^{128}+s_im_i-z_i
+\right)
+\pmod n
 $$
 
 두 서명은 같은 개인키 $d$를 사용하므로, 각 서명에서 계산한 값은 서로 같아야 한다.
 
-$$  
-r_1^{-1}  
-\left(  
-s_1X2^{128}+s_1m_1-z_1  
-\right)  
-\equiv  
-r_2^{-1}  
-\left(  
-s_2X2^{128}+s_2m_2-z_2  
-\right)  
-\pmod n  
+$$
+r_1^{-1}
+\left(
+s_1X2^{128}+s_1m_1-z_1
+\right)
+\equiv
+r_2^{-1}
+\left(
+s_2X2^{128}+s_2m_2-z_2
+\right)
+\pmod n
 $$
 
 이 식은 미지수 $X$ 하나에 대한 일차 합동식이다. 다음과 같이 계수와 상수항을 분리할 수 있다.
 
-$$  
-A X \equiv B \pmod n  
+$$
+A X \equiv B \pmod n
 $$
 
 여기서
 
-$$  
-A=  
-2^{128}  
-\left(  
-r_1^{-1}s_1-r_2^{-1}s_2  
-\right)  
-\pmod n  
+$$
+A=
+2^{128}
+\left(
+r_1^{-1}s_1-r_2^{-1}s_2
+\right)
+\pmod n
 $$
 
 $$
@@ -1480,19 +1480,19 @@ $$
 
 따라서 $A$의 modular inverse를 이용해 $X$를 구한다.
 
-$$  
-X\equiv BA^{-1}\pmod n  
+$$
+X\equiv BA^{-1}\pmod n
 $$
 
 복구한 $X$를 앞의 식에 다시 대입하면 전체 개인키 $d$를 계산할 수 있다.
 
-$$  
-d\equiv  
-r_1^{-1}  
-\left(  
-s_1X2^{128}+s_1m_1-z_1  
-\right)  
-\pmod n  
+$$
+d\equiv
+r_1^{-1}
+\left(
+s_1X2^{128}+s_1m_1-z_1
+\right)
+\pmod n
 $$
 
 하지만 여기서 한 가지 주의할 점이 있다.
@@ -1503,8 +1503,8 @@ ECDSA에서는 `(r,s)`와 `(r,n-s)`가 동일한 메시지에 대한 유효한 �
 
 따라서 heap에서 leak한 `s`가 원래 ECDSA 계산에 사용된 값인지, 아니면 정규화된 `n-s`인지 알 수 없다. 복구 과정에서는 각 서명에 대해 다음 두 후보를 모두 사용해야한다. 
 
-$$  
-s_i,\quad n-s_i  
+$$
+s_i,\quad n-s_i
 $$
 
 두 서명에 각각 두 후보가 있으므로 총 네 가지 조합을 검사한다.
@@ -1622,7 +1622,7 @@ for a in (s1, N - s1):
 
 따라서 개인키를 복구한 뒤 릭한 ciphertext를 AES-CBC로 복호화하고 PKCS#7 padding을 제거하면 플래그를 얻을 수 있다.
 
-전체 익스플로잇 코드 - [solve.py](<teambi0s bi0sCTF main 2025-PWN_cratecrack/admin/exploit/solve.py>)
+전체 익스플로잇 코드 - [solve.py](bi0s_CTF_2025_solve.py)
 
 ### Solve-2(Unintended) 
 

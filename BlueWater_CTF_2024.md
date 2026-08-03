@@ -186,7 +186,7 @@ c:=3
 개인키는 Extended Euclidean Algorithm으로 계산한다.
 
 $$
-d \equiv e^{-1}\pmod{\varphi(N)}  
+d \equiv e^{-1}\pmod{\varphi(N)}
 $$
 
 원래 알고리즘은 다음과 같다.
@@ -205,7 +205,7 @@ while u > 0:
 Extended Euclid 알고리즘은 입력이
 
 $$
-(\varphi(N),65537)  
+(\varphi(N),65537)
 $$
 
 으로 시작하므로 첫 번째 반복 이후 작은 피연산자는 65537 이하가 되고, 실제 반복 횟수는 최대 약 24회 정도였다. 따라서 같은 코드를 50번 반복해 두면 항상 알고리즘이 종료된다.
@@ -231,13 +231,13 @@ b := v > 0
 `v==0`이 되면 `b=0`이 되어 이후 갱신식
 
 $$
-x \leftarrow x + b(\cdots)  
+x \leftarrow x + b(\cdots)
 $$
 
 은 모두
 
 $$
-x \leftarrow x  
+x \leftarrow x
 $$
 
 가 되므로 상태가 그대로 유지된다.

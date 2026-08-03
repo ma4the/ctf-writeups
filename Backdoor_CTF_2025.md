@@ -508,8 +508,8 @@ users[id].wallet = (uint64_t *)(coins * 8);
 
 즉 8바이트 정렬된 주소 `A`에 8바이트 0을 쓰려면 코인 수를 다음과 같이 정하면 된다.
 
-$$  
-\texttt{coins} = \frac{A}{8}  
+$$
+\texttt{coins} = \frac{A}{8}
 $$
 
 다음으로 `bet()`의 스택 프레임을 보면 10바이트 `amount` 배열 바로 뒤에 `printf()`의 format 문자열이 놓여 있다. 

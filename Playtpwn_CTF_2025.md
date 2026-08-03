@@ -93,7 +93,7 @@ x=\mathrm{crc32}(\texttt{mac\_key})
 서버가 먼저 보내 주는 인증 메시지에서는 `nonce`, `message`, `tag`를 모두 알 수 있다. `nonce || message`를 고정하면 태그는 초기 CRC 상태 $x$에 대한 아핀 함수가 된다.
 
 $$
-\mathrm{tag}=M x\oplus c  
+\mathrm{tag}=M x\oplus c
 $$
 
 여기서 상수항 $c$는 초기 상태로 0을 넣어 구한다. 행렬 $M$의 각 열은 초기 상태의 한 비트만 1로 설정했을 때의 결과에서 $c$를 XOR해 계산한다.

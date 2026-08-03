@@ -196,7 +196,7 @@ startActivity(intent);
 
 Frida로 붙으려면 앞서 분석한 네이티브 탐지와 자바 측 루팅 탐지를 모두 우회해야 한다.
 
-이를 위해 Frida 스크립트를 작성했다: [bypass.js](bypass.js)
+이를 위해 Frida 스크립트를 작성했다: [bypass.js](PwnSec_CTF_2024_bypass.js)
 
 우선 네이티브 쪽은 탐지에 사용되는 파일 접근과 함수 호출을 차단했다. `fopen`은 `/proc/self/maps`, `/proc/net/tcp*`, `/proc/<pid>/cmdline`에 대해 `NULL`을 반환하고, `opendir`은 `/proc` 접근만 막는다. `strstr`은 `frida` 및 탐지 포트 문자열을 숨기고, `ptrace(PTRACE_TRACEME)`는 성공한 거처럼 0을 반환시켯다. 
 

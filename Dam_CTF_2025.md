@@ -43,7 +43,7 @@ https://gitlab.com/osusec/damctf-2025-challenges
 이후 각 목표 문자는 `f`를 추가한 뒤 `+3`과 `-1`을 조합해 생성했다. 목표 문자를 $char$라 하면 필요한 연산 수는 다음 조건을 만족한다.
 
 $$
-\mathrm{ord}(char)=\mathrm{ord}(f)+3i-d  
+\mathrm{ord}(char)=\mathrm{ord}(f)+3i-d
 $$
 
 여기서 $i$는 `6`의 횟수, $d$는 `5`의 횟수다.
