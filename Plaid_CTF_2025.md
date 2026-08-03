@@ -272,11 +272,9 @@ $$
 
 지수법칙에 따라 이는 다음처럼 나눌 수 있다.
 
+
 $$
-s
-=
-m^d\cdot m^{\Delta B_k}
-\bmod N
+s = m^d \cdot m^{\Delta B_k} \bmod N
 $$
 
 즉 정상 서명 $m^d$에 fault 항 $m^{\Delta B_k}$가 곱해진 형태다.
